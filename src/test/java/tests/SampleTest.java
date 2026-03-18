@@ -15,6 +15,7 @@ public class SampleTest extends BaseTest {
         loginPage.login("standard_user", "secret_sauce");
         
         // Verify we are on the inventory page
+        new InventoryPage(driver).waitForUrl("inventory.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "Should be redirected to inventory page");
         
         WebElement inventoryTitle = driver.findElement(By.className("title"));
@@ -34,20 +35,24 @@ public class SampleTest extends BaseTest {
         inventoryPage.goToCart();
 
         CartPage cartPage = new CartPage(driver);
+        cartPage.waitForUrl("cart.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("cart.html"), "Should be on cart page");
         Assert.assertTrue(cartPage.isProductInCart("Sauce Labs Backpack"), "Product should be in cart");
         cartPage.clickCheckout();
 
         CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.waitForUrl("checkout-step-one.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"), "Should be on checkout step one");
         checkoutPage.enterInformation("John", "Doe", "12345");
 
         OverviewPage overviewPage = new OverviewPage(driver);
+        overviewPage.waitForUrl("checkout-step-two.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-two.html"), "Should be on checkout step two");
         String summary = overviewPage.getSummaryText();
         Assert.assertTrue(summary.contains("Payment Information"), "Summary should contain payment info");
         overviewPage.clickFinish();
 
+        new CheckoutCompletePage(driver).waitForUrl("checkout-complete.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout-complete.html"), "Should be on checkout complete page");
         WebElement completeHeader = driver.findElement(By.className("complete-header"));
         Assert.assertEquals(completeHeader.getText(), "Thank you for your order!", "Final confirmation message should match");
@@ -56,6 +61,7 @@ public class SampleTest extends BaseTest {
         inventoryPage.openMenu();
         Sidebar sidebar = new Sidebar(driver);
         sidebar.clickLogout();
+        loginPage.waitForUrl("saucedemo.com/");
         Assert.assertTrue(driver.getCurrentUrl().contains("saucedemo.com/"), "Should be redirected to login page");
     }
 

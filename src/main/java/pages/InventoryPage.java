@@ -3,6 +3,8 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import java.util.List;
 
 public class InventoryPage extends BasePage {
 
@@ -29,11 +31,13 @@ public class InventoryPage extends BasePage {
     }
 
     public void addBackpackToCart() {
-        click(addBackpackButton);
+        jsClick(addBackpackButton);
+        // Wait for the badge to show that the item was successfully added
+        wait.until(ExpectedConditions.visibilityOf(cartBadge));
     }
 
     public void goToCart() {
-        click(cartIcon);
+        jsClick(cartIcon);
     }
 
     public String getPageTitle() {
